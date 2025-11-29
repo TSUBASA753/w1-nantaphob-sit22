@@ -86,6 +86,8 @@ class MyHomePage extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 20),
+            const Text("Details"),
             Container(
               padding: const EdgeInsets.all(20),
               child: Column(
@@ -97,7 +99,7 @@ class MyHomePage extends StatelessWidget {
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           border: Border.all(color: Colors.black),
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(60),
                         ),
                         child: const Icon(
                           Icons.phone,
@@ -112,6 +114,87 @@ class MyHomePage extends StatelessWidget {
                         children: [
                           const Text("Number"),
                           const Text("062-832-3338"),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      // Icon
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.black),
+                          borderRadius: BorderRadius.circular(60),
+                        ),
+                        child: const Icon(
+                          Icons.cake,
+                          size: 35,
+                          color: Colors.black,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      // Phone Number
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text("Birthday"),
+                          const Text("12 June 2006"),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      // Icon
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.black),
+                          borderRadius: BorderRadius.circular(60),
+                        ),
+                        child: const Icon(
+                          Icons.location_city,
+                          size: 35,
+                          color: Colors.black,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      // Phone Number
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text("Address"),
+                          const Text("Ban Bueng , chonburi , Thailand"),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      // Icon
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.black),
+                          borderRadius: BorderRadius.circular(60),
+                        ),
+                        child: const Icon(
+                          Icons.menu_book,
+                          size: 35,
+                          color: Colors.black,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      // Phone Number
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text("Education"),
+                          const Text("Eastern College of Technology (E. Tech)."),
                         ],
                       ),
                     ],
