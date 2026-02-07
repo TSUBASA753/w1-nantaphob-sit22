@@ -202,24 +202,34 @@ class _SocialProfilePageState extends State<SocialProfilePage> {
 
   // รูปโปรไฟล์และสถิติ
   Widget _buildProfileHeader() {
-    return const Row(
+    return Row(
       children: [
-        CircleAvatar(
+        const CircleAvatar(
           radius: 45,
           backgroundImage: NetworkImage("https://i.pinimg.com/736x/5d/cc/68/5dcc689392f7079dfc8e4ccbec7f2816.jpg"),
         ),
-        SizedBox(width: 10),
+        const SizedBox(width: 10),
         Expanded(
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              StatItem(count: "3", label: "กำลังติดตาม"),
-              StatItem(count: "555.5M", label: "ผู้ติดตาม"),
-              StatItem(count: "777.7M", label: "ถูกใจ"),
+              const Expanded(child: StatItem(count: "3", label: "กำลังติดตาม")),
+              _verticalDivider(),
+              const Expanded(child: StatItem(count: "555.5M", label: "ผู้ติดตาม")),
+              _verticalDivider(),
+              const Expanded(child: StatItem(count: "777.7M", label: "ถูกใจ")),
             ],
           ),
         ),
       ],
+    );
+  }
+
+  // เส้นแบ่งระหว่างสถิติ
+  Widget _verticalDivider() {
+    return Container(
+      width: 1,
+      height: 40,
+      color: Colors.grey.shade300,
     );
   }
 
