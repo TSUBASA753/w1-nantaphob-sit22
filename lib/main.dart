@@ -51,29 +51,29 @@ class ProfilePage extends StatelessWidget {
   // ส่วนหัว - มีรูปและชื่อ
   Widget _buildHeader() {
     return Container(
-      padding: const EdgeInsets.only(top: 60, bottom: 30, left: 20, right: 20),
-      decoration: const BoxDecoration(
+      padding: const EdgeInsets.only(top: 60, bottom: 30, left: 20, right: 20), // ตัวกรอบสีน้ำเงว
+      decoration: const BoxDecoration( // (ใช้คู่กับ Container) มีไว้ตกแต่ง
         gradient: LinearGradient(
           colors: [Color(0xFF2D3142), Color(0xFF4F5D75)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+          // begin: Alignment.topLeft,
+          // end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(40)),
       ),
-      child: const Column(
-        children: [
-          Text("ข้อมูลส่วนตัว", style: TextStyle(fontSize: 24, fontWeight: FontWeight.w300, color: Colors.white70)),
-          SizedBox(height: 30),
-          CircleAvatar(
-            radius: 100,
-            backgroundImage: NetworkImage("https://i.pinimg.com/736x/5d/cc/68/5dcc689392f7079dfc8e4ccbec7f2816.jpg"),
-          ),
-          SizedBox(height: 25),
-          Text("Nantaphob Boonphorm", style: TextStyle(fontSize: 26, fontWeight: FontWeight.w600, color: Colors.white)),
-          SizedBox(height: 8),
+       child: const Column(
+         children: [
+           Text("ข้อมูลส่วนตัว", style: TextStyle(fontSize: 24, fontWeight: FontWeight.w300, color: Colors.white70)),
+           SizedBox(height: 30),
+           CircleAvatar(
+             radius: 100,
+             backgroundImage: NetworkImage("https://i.pinimg.com/736x/5d/cc/68/5dcc689392f7079dfc8e4ccbec7f2816.jpg"),
+           ),
+           SizedBox(height: 25),
+           Text("Nantaphob Boonphorm", style: TextStyle(fontSize: 26, fontWeight: FontWeight.w600, color: Colors.white)),
+           SizedBox(height: 8),
           Text("Nantaphob.boonphorm@e-tech.ac.th", style: TextStyle(fontSize: 15, color: Colors.white70)),
-        ],
-      ),
+         ],
+       ),
     );
   }
 
@@ -82,7 +82,7 @@ class ProfilePage extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(20),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start, // สั่งให้ Widget ทุกตัวใน Column นี้ "ชิดซ้าย"
         children: [
           Text("รายละเอียด", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface)),
           const SizedBox(height: 20),
@@ -124,16 +124,16 @@ class InfoCard extends StatelessWidget {
   final String title;
   final String subtitle;
 
-  const InfoCard({super.key, required this.icon, required this.title, required this.subtitle});
+  const InfoCard({super.key, required this.icon, required this.title, required this.subtitle}); // ตอนเรียกใช้ InfoCard ต้องใส่ข้อมูลทั้ง 3 นี้มาเสมอ ห้ามเว้นว่าง
 
   @override
   Widget build(BuildContext context) {
     return Card(
       elevation: 2,
-      shadowColor: Colors.black.withOpacity(0.05),
+      shadowColor: Colors.black.withOpacity(1),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+      child: ListTile( // จัดวางเนื้อหาเป็นแถว ประกอบด้วย 3 ส่วนหลักคือ leading (ซ้าย), title (กลางบน), subtitle (กลางล่าง)
+        contentPadding: const EdgeInsets.symmetric(vertical: 2, horizontal: 16), // vertical = บนล่าง, horizontal = ซ้ายขวา
         leading: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
@@ -187,9 +187,8 @@ class _SocialProfilePageState extends State<SocialProfilePage> {
   // AppBar ด้านบน
   AppBar _buildAppBar() {
     return AppBar(
-      scrolledUnderElevation: 0,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      elevation: 0,
+      // elevation: 0,
       leading: IconButton(
         icon: Icon(Icons.arrow_back_ios_new, color: Theme.of(context).colorScheme.onSurface),
         onPressed: () => Navigator.pop(context),
@@ -209,7 +208,7 @@ class _SocialProfilePageState extends State<SocialProfilePage> {
           backgroundImage: NetworkImage("https://i.pinimg.com/736x/5d/cc/68/5dcc689392f7079dfc8e4ccbec7f2816.jpg"),
         ),
         const SizedBox(width: 10),
-        Expanded(
+        Expanded( // ทำให้สถิติทั้ง 3 ช่องแบ่งพื้นที่กันอย่างสวยงาม
           child: Row(
             children: [
               const Expanded(child: StatItem(count: "3", label: "กำลังติดตาม")),
@@ -264,9 +263,9 @@ class _SocialProfilePageState extends State<SocialProfilePage> {
       children: [
         Expanded(
           child: ElevatedButton(
-            onPressed: () => setState(() => isFollowing = !isFollowing),
+            onPressed: () => setState(() => isFollowing = !isFollowing), // Toggle (สลับค่า)
             style: ElevatedButton.styleFrom(
-              elevation: 0,
+              // elevation: 2,
               backgroundColor: isFollowing ? Colors.grey.shade200 : const Color(0xFFFFF100),
               foregroundColor: Colors.black,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -299,11 +298,11 @@ class _SocialProfilePageState extends State<SocialProfilePage> {
     ];
 
     return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
+      shrinkWrap: true, // หดตัวลงมาให้พอดีกับจำนวนรูปที่มี
+      physics: const NeverScrollableScrollPhysics(), // เพื่อให้เราสามารถใช้นิ้วเลื่อน "ทั้งหน้าจอ" ขึ้นลงได้อย่างลื่นไหล โดยไม่ไปติดขัดกับการเลื่อนข้างในตารางรูปภาพ
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        crossAxisSpacing: 2,
+        crossAxisSpacing: 2, // แนวนอน
         mainAxisSpacing: 2,
         childAspectRatio: 0.8,
       ),
